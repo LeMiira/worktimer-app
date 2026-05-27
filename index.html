@@ -1,0 +1,233 @@
+<html>
+<head>
+  <title>WorkTimer Desktop</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+
+	<link rel="stylesheet" href="styles/styles.css" type="text/css" media="screen" title="no title" charset="utf-8">
+
+	<script src="javascript/mootools.js" type="text/javascript" charset="utf-8"></script>
+	<script src="javascript/mootools-more.js" type="text/javascript" charset="utf-8"></script>
+		
+	<script src="javascript/worktimer.js" type="text/javascript" charset="utf-8"></script>
+		
+	<script type="text/javascript" charset="utf-8">	
+		var aCurrentServerPath = 'http://worktimer.co.uk/';
+		
+		window.addEvent('domready', function() {
+
+			if (HasValidated() == false)
+			{
+			    $('LoginSubmit').addEvent('click', function(e){
+					e.stop();
+				
+					var aEmail = $('LoginEmail').get('value');
+					var aKey = $('LoginKey').get('value');
+				
+					if ((aEmail != '') && (aKey != ''))
+					{
+						new Request.HTML({
+							method: 'get',
+							url: aCurrentServerPath + 'manage/api/index.php',
+							data: { 'action' : 'validate', 'VarEml' : aEmail, 'VarKey' : aKey },
+							onRequest: function() { 
+								$('Message').style.display = 'block';
+								$('Message').set('html', '<img class="Loading" src="images/Loading.gif" alt="Validating">'); 
+							},
+							update: $('test1'),
+							onComplete: function(responseNode, responseObject, responseHTML) {
+																		
+								if(responseHTML != 'Access denied.')
+								{		
+									localStorage.setItem("Eml", aEmail);
+									localStorage.setItem("Key", aKey);
+									localStorage.setItem("VID", responseHTML.toInt().toString());
+									
+									$('Message').style.display = "block";
+									$('Nav').style.display = "block";
+														
+									$('Message').set('html', '<p class="warning success">Account link successful.</p>'); 
+									HideLogin();
+									$('MainNav').style.display = 'block';
+								
+									LoadWorkTimer();
+								}
+								else
+								{
+									$('Message').style.display = 'block';
+									$('Message').set('html', '<p class="warning fail">Please check your details and try again</p>');
+								}
+							}
+						}).send();
+					}
+					else
+					{
+						$('Message').style.display = "block";
+						$('Message').set('html', '<p class="warning fail">Please check your details and try again.</p>'); 
+					}
+				});
+			}
+			else
+			{
+				HideLogin();
+				$('Nav').style.display = "block";
+				$('MainNav').style.display = 'block';
+				
+				LoadWorkTimer();
+			}
+			
+			$('ForgetMe').addEvent('click',function(){
+				ShowLogin();
+			});
+			
+			$$('#MainNav li').addEvent('click',function(){
+				aSelection = this.get('ID');
+				if (aSelection == 'Projects') LoadWorkTimer();
+				else if (aSelection == 'Reports') LoadReports();
+			});
+			
+			$('RegisterLink').addEvent('click', function(clickevent){
+				clickevent.stop();
+				openExternalURL('http://worktimer.co.uk/manage/users/register');
+			});
+		});
+		
+		function HasValidated()
+		{
+			var aLinkedID = localStorage.getItem('VID');
+			if(aLinkedID == null) return false;
+			else {
+				if (parseInt(aLinkedID) > 0) return true;
+				else return false;
+			}
+		}
+		
+		function ValidatedID()
+		{
+			var aLinkedID = localStorage.getItem('VID');
+			if(aLinkedID == null) return false;
+			else {
+				if (parseInt(aLinkedID) > 0) return aLinkedID;
+				else return false;
+			}
+		}
+		
+		function ValidatedEmail()
+		{
+			var aEmail = localStorage.getItem('Eml');
+			if(aEmail == null ) return false;
+			else {
+				if (aEmail != '') return aEmail;
+				else return false;
+			}
+		}
+		
+		function ValidatedKey()
+		{
+			var aKey = localStorage.getItem('Key');
+			if(aKey == null ) return false;
+			else {
+				if (aKey != '') return aKey;
+				else return false;
+			}
+		}
+		
+		function HideLogin()
+		{
+			$('login').destroy();
+		}
+		
+		function ShowLogin()
+		{
+			aLoginForm = '<form id="login" action="" method="get" accept-charset="utf-8">';
+				aLoginForm += '<label for="LoginEmail">Email Address</label>';
+				aLoginForm += '<input class="text" type="text" name="LoginEmail" value="" id="LoginEmail">';
+
+				aLoginForm += '<label for="LoginKey" style="margin-top:20px;">API Key (This is NOT your password)</label>';
+				aLoginForm += '<input class="text" type="text" name="LoginKey" value="" id="LoginKey">';
+
+				aLoginForm += '<p><input id="LoginSubmit" type="submit" value="Login"></p>';
+			aLoginForm += '</form>';
+			
+			$('WorkTimerContent').set('html', aLoginForm);
+			$('Nav').style.display = 'none';
+			
+			localStorage.clear();
+		}
+		
+		function init()
+		{				
+			setApplicationNameAndVersion();
+		}
+			
+		function setApplicationNameAndVersion() 
+		{
+			var lblAppVersion = document.getElementById("AppVersion");
+			var lblAppName = document.getElementById("AppName");
+			var lblServerName = document.getElementById("ServerName");
+
+			lblServerName.set('html', '<br />' + aCurrentServerPath);
+			lblAppVersion.set('html', '1.5');
+			lblAppName.set('html', 'WorkTimer');
+		}
+		
+		function checkForUpdate()
+		{
+			// Updates are managed via system package manager on Linux
+		}
+		
+		function log(aLogItem)
+		{
+			console.log(aLogItem);
+		}
+		
+		function onError(event)
+		{
+        	console.error(event);
+		}
+		
+		function openExternalURL(href) 
+		{
+		    if (window.electron && window.electron.openExternal) {
+		        window.electron.openExternal(href);
+		    } else {
+		        window.open(href, '_blank');
+		    }
+		}
+		
+	</script>
+</head>
+<body onload="init()">
+	<div id="Header">
+		<h1><img src="images/worktimerlogo.png" height="17" alt="WorkTimer"></h1>
+	</div>
+
+	<div id="Message"></div>
+	
+	<div id="Nav">
+		<ul id="MainNav">
+			<li id="Projects">Project List</li>
+			<li id="Reports">Quick Reports</li>
+		</ul>
+	</div>
+
+	<div id="WorkTimerContent">		
+		<form id="login" action="" method="get" accept-charset="utf-8">
+			<label for="LoginEmail">Email Address</label>
+			<input type="text" class="text" name="LoginEmail" value="" id="LoginEmail">
+		
+			<label for="LoginKey" style="margin-top:20px;" id="ApiLabel">API Key (This is NOT your password)</label>
+			<small id="ApiMessage">Your API key is listed in the right column of your <a href="#" onclick="openExternalURL('http://worktimer.co.uk/manage/users/account');">WorkTimer account page</a>.</small>
+			
+			<input type="text" class="text" name="LoginKey" value="" id="LoginKey">
+		
+			<p><input id="LoginSubmit" type="submit" value="Login"></p>
+		</form>		
+	</div>
+
+	<div id="footer">
+		<small id="AppName"></small> <small id="AppVersion"></small> <small id="ServerName"></small><br /><br />
+		<small><a id="RegisterLink" href="#">Create WorkTimer Account</a> <br /> <a href="#" id="ForgetMe">Forget Me</a> | <a href="#" onclick="checkForUpdate()" id="updatelink">Check for Updates</a></small>
+		&nbsp;
+	</div>
+</body>
+</html>
