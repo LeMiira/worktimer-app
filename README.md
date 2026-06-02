@@ -3,7 +3,7 @@
 
 # WorkTimer Desktop
 
-*A modern, lightweight, cross-platform desktop client for [WorkTimer.co.uk](https://www.worktimer.co.uk/desktop/).*
+*A modern, lightweight, cross-platform desktop client for WorkTimer.co.uk.*
 
 ![Electron](https://img.shields.io/badge/Electron-191970?style=for-the-badge&logo=Electron&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
@@ -32,11 +32,13 @@ The original application relied on Adobe AIR, which is no longer maintained on m
 - Desktop and application menu integration
 - Familiar WorkTimer experience
 
+---
+
 ## 📦 Installation
 
 ### Download a Release
 
-Download the latest release from the **Releases** section of this repository.
+Download the latest release from the repository's Releases page.
 
 Choose the package appropriate for your operating system:
 
@@ -82,14 +84,6 @@ npm start
 
 This project uses Electron Builder to create native installers.
 
-Install dependencies:
-
-```bash
-npm install
-```
-
-Build for your current platform:
-
 ```bash
 npm run dist
 ```
@@ -100,7 +94,7 @@ Generated packages will be placed in:
 dist/
 ```
 
-Example outputs:
+Examples:
 
 ### Linux
 
@@ -160,21 +154,46 @@ WorkTimer Desktop.dmg
 
 Contributions, bug reports, and feature requests are welcome.
 
-1. Fork the repository
-2. Create a feature branch
-3. Commit your changes
-4. Open a pull request
+Please see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+---
+
+## 🙏 Credits
+
+### Original WorkTimer
+
+Created and maintained by **Sirbastian Manning**
+
+- https://www.worktimer.co.uk
+- https://sirbastian.com
+- https://x.com/sirbastian
+
+### Original Design
+
+**Miles Wheeler-Smith**
+
+- https://github.com/mwheelersmith
+
+### Electron Modernization
+
+**Mira**
+
+- Modern Electron desktop implementation
+- Linux compatibility support
+- Cross-platform packaging and distribution
 
 ---
 
 ## ⚠️ Disclaimer
 
-This project is not affiliated with, endorsed by, or maintained by WorkTimer.co.uk.
+This project is an independent Electron-based modernization of the original WorkTimer desktop client.
 
-All trademarks, branding, and services belong to their respective owners.
+It is not affiliated with, endorsed by, or maintained by WorkTimer.co.uk.
+
+All trademarks, branding, and service rights belong to their respective owners.
 
 ---
 
 ## 📜 License
 
-ISC License
+ISC License. See the [LICENSE](LICENSE) file for details.
